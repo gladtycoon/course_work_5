@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.test import TestCase
 from rest_framework.test import APIClient
@@ -8,7 +9,11 @@ from .models import Habit
 class HabitTests(TestCase):
     def setUp(self):
         self.client = APIClient()
-        self.user = User.objects.create_user(username="test", password="test123")
+        self.username = settings.TEST_USERNAME
+        self.password = settings.TEST_USER_PASSWORD
+        self.user = User.objects.create_user(
+            username=self.username, password=self.password
+        )
         self.client.force_authenticate(user=self.user)
 
     def test_create_habit(self):
